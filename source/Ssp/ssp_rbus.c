@@ -195,17 +195,33 @@ static int setParameterValues_rbus(rbusObject_t inParams, rbusObject_t outParams
             CcspTraceInfo(("Memory Allocation failed - %s : %d\n", __FUNCTION__, __LINE__));
             ret = RBUS_ERROR_BUS_ERROR;
         }
-        safec_rc = strcpy_s(val->parameterName, paramNameLen,  parameterName);
-        if (safec_rc != EOK)
+        else
         {
-            ERR_CHK(safec_rc);
-            ret = RBUS_ERROR_BUS_ERROR;
+            safec_rc = strcpy_s(val->parameterName, paramNameLen,  parameterName);
+            if (safec_rc != EOK)
+            {
+                ERR_CHK(safec_rc);
+                ret = RBUS_ERROR_BUS_ERROR;
+            }
         }
 
        /* Copy the Value */
         val->parameterValue = AnscAllocateMemory(paramValLen);
-        memset(val->parameterValue, 0, paramValLen);
-        strcpy_s(val->parameterValue, paramValLen,  parameterValue);
+        if(val->parameterValue == NULL)
+        {
+            CcspTraceInfo(("Memory Allocation failed - %s : %d\n", __FUNCTION__, __LINE__));
+            ret = RBUS_ERROR_BUS_ERROR;
+        }
+        else
+        {
+            memset(val->parameterValue, 0, paramValLen);
+            safec_rc = strcpy_s(val->parameterValue, paramValLen,  parameterValue);
+            if (safec_rc != EOK)
+            {
+                ERR_CHK(safec_rc);
+                ret = RBUS_ERROR_BUS_ERROR;
+            }
+        }
 
         /* Find the matching ccsp_type */
         rbus_type_to_ccsp_type(type, &val->type);

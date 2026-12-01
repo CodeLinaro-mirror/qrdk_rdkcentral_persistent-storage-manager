@@ -573,7 +573,7 @@ int merge_missing_Partner_params()
                 CcspTraceInfo(("data pointer is NULL \n"));
                 fclose(fp);
                 return -1;
-            }         
+            }
         }
 
 	/* CID 190396 fix*/
@@ -1979,18 +1979,18 @@ static ANSC_STATUS AddRecToXml (const PsmRecord_t *rec, PANSC_XML_DOM_NODE_OBJEC
     PANSC_XML_DOM_NODE_OBJECT node;
 
     /* AddChildByName() reuses an existing "Record" child, so build a new node explicitly */
-    if ((node = (PANSC_XML_DOM_NODE_OBJECT)AnscCreateXmlDomNode(NULL)) == NULL)
+    if ((node = (PANSC_XML_DOM_NODE_OBJECT)AnscCreateXmlDomNode(xml->hOwnerContext)) == NULL)
     {
         CcspTraceError(("%s: failed to create XML node for record '%s'\n", __FUNCTION__, rec->name));
         return ANSC_STATUS_FAILURE;
     }
     AnscXmlDomNodeSetName(node, ELEM_RECORD);
     AnscXmlDomNodeAddChild(xml, node);
-	
+
     if (RecordSetNode(rec, node) != ANSC_STATUS_SUCCESS)
     {
         xml->DelChild(xml, node);
-        CcspTraceInfo(("AddRecToXml->RecordSetNode(rec, node) != ANSC_STATUS_SUCCESS \n"));    
+        CcspTraceInfo(("AddRecToXml->RecordSetNode(rec, node) != ANSC_STATUS_SUCCESS \n"));
         return ANSC_STATUS_FAILURE;
     }
 
